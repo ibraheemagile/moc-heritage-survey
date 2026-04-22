@@ -1,0 +1,236 @@
+[
+  {
+    "id": "T01",
+    "code": "RIY-1",
+    "regionId": "R01",
+    "leaderName": "عبدالله الحربي",
+    "assistantName": "عمر السليمان",
+    "phone": "0531105048",
+    "active": true
+  },
+  {
+    "id": "T02",
+    "code": "RIY-2",
+    "regionId": "R01",
+    "leaderName": "محمد القحطاني",
+    "assistantName": "رائد العلياني",
+    "phone": "0521904019",
+    "active": true
+  },
+  {
+    "id": "T03",
+    "code": "MAK-1",
+    "regionId": "R02",
+    "leaderName": "سعود الشهري",
+    "assistantName": "خالد الثقفي",
+    "phone": "0524431018",
+    "active": true
+  },
+  {
+    "id": "T04",
+    "code": "MAK-2",
+    "regionId": "R02",
+    "leaderName": "فيصل الدوسري",
+    "assistantName": "معاذ السبيعي",
+    "phone": "0545392246",
+    "active": true
+  },
+  {
+    "id": "T05",
+    "code": "MAD-1",
+    "regionId": "R03",
+    "leaderName": "خالد العتيبي",
+    "assistantName": "إبراهيم الجعيد",
+    "phone": "0589636496",
+    "active": true
+  },
+  {
+    "id": "T06",
+    "code": "MAD-2",
+    "regionId": "R03",
+    "leaderName": "ناصر المطيري",
+    "assistantName": "يزيد الأحمدي",
+    "phone": "0521590604",
+    "active": true
+  },
+  {
+    "id": "T07",
+    "code": "EAS-1",
+    "regionId": "R04",
+    "leaderName": "تركي الزهراني",
+    "assistantName": "عبدالإله الصاعدي",
+    "phone": "0541982851",
+    "active": true
+  },
+  {
+    "id": "T08",
+    "code": "EAS-2",
+    "regionId": "R04",
+    "leaderName": "بندر العنزي",
+    "assistantName": "ممدوح الفهيد",
+    "phone": "0561508083",
+    "active": true
+  },
+  {
+    "id": "T09",
+    "code": "QAS-1",
+    "regionId": "R05",
+    "leaderName": "ياسر الغامدي",
+    "assistantName": "فواز الرويلي",
+    "phone": "0521865374",
+    "active": true
+  },
+  {
+    "id": "T10",
+    "code": "QAS-2",
+    "regionId": "R05",
+    "leaderName": "عبدالعزيز الشمري",
+    "assistantName": "بدر الشهراني",
+    "phone": "0529929840",
+    "active": true
+  },
+  {
+    "id": "T11",
+    "code": "ASI-1",
+    "regionId": "R06",
+    "leaderName": "صالح الرشيدي",
+    "assistantName": "سعيد القحطاني",
+    "phone": "0501716701",
+    "active": true
+  },
+  {
+    "id": "T12",
+    "code": "ASI-2",
+    "regionId": "R06",
+    "leaderName": "ماجد البلوي",
+    "assistantName": "أسامة بازيد",
+    "phone": "0527393643",
+    "active": true
+  },
+  {
+    "id": "T13",
+    "code": "HAI-1",
+    "regionId": "R07",
+    "leaderName": "عبدالرحمن السبيعي",
+    "assistantName": "منصور القرشي",
+    "phone": "0536635744",
+    "active": true
+  },
+  {
+    "id": "T14",
+    "code": "HAI-2",
+    "regionId": "R07",
+    "leaderName": "مشعل القرني",
+    "assistantName": "طلال الزهراني",
+    "phone": "0537776872",
+    "active": true
+  },
+  {
+    "id": "T15",
+    "code": "TAB-1",
+    "regionId": "R08",
+    "leaderName": "سلطان الحارثي",
+    "assistantName": "عادل الدوسري",
+    "phone": "0551669054",
+    "active": true
+  },
+  {
+    "id": "T16",
+    "code": "TAB-2",
+    "regionId": "R08",
+    "leaderName": "عمر العسيري",
+    "assistantName": "ريان الفهد",
+    "phone": "0574221124",
+    "active": true
+  },
+  {
+    "id": "T17",
+    "code": "ALB-1",
+    "regionId": "R09",
+    "leaderName": "هشام الخالدي",
+    "assistantName": "مازن العسيري",
+    "phone": "0586602614",
+    "active": true
+  },
+  {
+    "id": "T18",
+    "code": "ALB-2",
+    "regionId": "R09",
+    "leaderName": "أحمد الجهني",
+    "assistantName": "سيف المطرفي",
+    "phone": "0535222451",
+    "active": true
+  },
+  {
+    "id": "T19",
+    "code": "NOR-1",
+    "regionId": "R10",
+    "leaderName": "نايف القثامي",
+    "assistantName": "شاكر الحربي",
+    "phone": "0552552501",
+    "active": true
+  },
+  {
+    "id": "T20",
+    "code": "NOR-2",
+    "regionId": "R10",
+    "leaderName": "راكان البقمي",
+    "assistantName": "لؤي الشريف",
+    "phone": "0543400054",
+    "active": true
+  },
+  {
+    "id": "T21",
+    "code": "ALJ-1",
+    "regionId": "R11",
+    "leaderName": "زياد الشهراني",
+    "assistantName": "معتز العمري",
+    "phone": "0534967674",
+    "active": true
+  },
+  {
+    "id": "T22",
+    "code": "ALJ-2",
+    "regionId": "R11",
+    "leaderName": "مهند الصاعدي",
+    "assistantName": "حاتم الجابر",
+    "phone": "0507625998",
+    "active": true
+  },
+  {
+    "id": "T23",
+    "code": "JAZ-1",
+    "regionId": "R12",
+    "leaderName": "وليد السهلي",
+    "assistantName": "مروان الحجيلي",
+    "phone": "0576992417",
+    "active": true
+  },
+  {
+    "id": "T24",
+    "code": "JAZ-2",
+    "regionId": "R12",
+    "leaderName": "فهد المالكي",
+    "assistantName": "عبدالكريم الثبيتي",
+    "phone": "0571421434",
+    "active": true
+  },
+  {
+    "id": "T25",
+    "code": "NAJ-1",
+    "regionId": "R13",
+    "leaderName": "ثامر الحازمي",
+    "assistantName": "حسام العتيبي",
+    "phone": "0547458515",
+    "active": true
+  },
+  {
+    "id": "T26",
+    "code": "NAJ-2",
+    "regionId": "R13",
+    "leaderName": "عبدالمجيد المحمدي",
+    "assistantName": "ضاحي المرشدي",
+    "phone": "0584634107",
+    "active": true
+  }
+]

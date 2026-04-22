@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-900: #0f2e3d;
+  --amber-500: #c98a2e;
+  --amber-400: #d4a574;
+  --orange-500: #e05a2c;
+  --sand-500: #e6d3b1;
+  --ink-50: #fafaf7;
+  --ink-100: #f4f2ed;
+  --ink-200: #e8e6e0;
+  --ink-300: #d1cfc8;
+  --ink-400: #9aa2aa;
+  --ink-500: #6b7480;
+  --ink-600: #4b5563;
+  --ink-700: #374151;
+  --ink-800: #1f2937;
+  --ink-900: #0f2e3d;
+}
+
+html,
+body {
+  background: var(--ink-50);
+  color: var(--ink-800);
+  font-feature-settings: "ss01" on, "cv11" on, "cv02" on;
+}
+
+body {
+  font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", "Noto Kufi Arabic",
+    system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4,
+.display {
+  font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", serif;
+  letter-spacing: -0.005em;
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.tabular-nums,
+table,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-300);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-400);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.rule-gold {
+  border-top: 2px solid var(--amber-500);
+  width: 48px;
+}
+.rule-orange {
+  border-top: 2px solid var(--orange-500);
+  width: 48px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.skeleton {
+  background: var(--ink-100);
+  border-radius: 4px;
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+.numeric-display {
+  font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" on, "lnum" on;
+  letter-spacing: -0.015em;
+}
+
+/* RTL mirror helper */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}

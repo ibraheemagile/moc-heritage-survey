@@ -1,0 +1,119 @@
+[
+  {
+    "id": "R01",
+    "nameAr": "منطقة الرياض",
+    "nameEn": "Riyadh",
+    "capital": "الرياض",
+    "centerLat": 24.7136,
+    "centerLng": 46.6753,
+    "targetSitesCount": 110
+  },
+  {
+    "id": "R02",
+    "nameAr": "منطقة مكة المكرمة",
+    "nameEn": "Makkah",
+    "capital": "مكة المكرمة",
+    "centerLat": 21.4225,
+    "centerLng": 39.8262,
+    "targetSitesCount": 85
+  },
+  {
+    "id": "R03",
+    "nameAr": "منطقة المدينة المنورة",
+    "nameEn": "Madinah",
+    "capital": "المدينة المنورة",
+    "centerLat": 24.4672,
+    "centerLng": 39.611,
+    "targetSitesCount": 60
+  },
+  {
+    "id": "R04",
+    "nameAr": "المنطقة الشرقية",
+    "nameEn": "Eastern",
+    "capital": "الدمام",
+    "centerLat": 26.4207,
+    "centerLng": 50.0888,
+    "targetSitesCount": 70
+  },
+  {
+    "id": "R05",
+    "nameAr": "منطقة القصيم",
+    "nameEn": "Qassim",
+    "capital": "بريدة",
+    "centerLat": 26.3267,
+    "centerLng": 43.975,
+    "targetSitesCount": 55
+  },
+  {
+    "id": "R06",
+    "nameAr": "منطقة عسير",
+    "nameEn": "Asir",
+    "capital": "أبها",
+    "centerLat": 18.2164,
+    "centerLng": 42.5053,
+    "targetSitesCount": 55
+  },
+  {
+    "id": "R07",
+    "nameAr": "منطقة حائل",
+    "nameEn": "Hail",
+    "capital": "حائل",
+    "centerLat": 27.5219,
+    "centerLng": 41.7012,
+    "targetSitesCount": 40
+  },
+  {
+    "id": "R08",
+    "nameAr": "منطقة تبوك",
+    "nameEn": "Tabuk",
+    "capital": "تبوك",
+    "centerLat": 28.3838,
+    "centerLng": 36.555,
+    "targetSitesCount": 45
+  },
+  {
+    "id": "R09",
+    "nameAr": "منطقة الباحة",
+    "nameEn": "Al-Baha",
+    "capital": "الباحة",
+    "centerLat": 20.0129,
+    "centerLng": 41.4677,
+    "targetSitesCount": 30
+  },
+  {
+    "id": "R10",
+    "nameAr": "منطقة الحدود الشمالية",
+    "nameEn": "Northern Borders",
+    "capital": "عرعر",
+    "centerLat": 30.9753,
+    "centerLng": 41.0381,
+    "targetSitesCount": 25
+  },
+  {
+    "id": "R11",
+    "nameAr": "منطقة الجوف",
+    "nameEn": "Al-Jouf",
+    "capital": "سكاكا",
+    "centerLat": 29.9697,
+    "centerLng": 40.2064,
+    "targetSitesCount": 25
+  },
+  {
+    "id": "R12",
+    "nameAr": "منطقة جازان",
+    "nameEn": "Jazan",
+    "capital": "جازان",
+    "centerLat": 16.8892,
+    "centerLng": 42.5706,
+    "targetSitesCount": 30
+  },
+  {
+    "id": "R13",
+    "nameAr": "منطقة نجران",
+    "nameEn": "Najran",
+    "capital": "نجران",
+    "centerLat": 17.5656,
+    "centerLng": 44.2289,
+    "targetSitesCount": 20
+  }
+]
