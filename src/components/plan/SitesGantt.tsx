@@ -47,6 +47,12 @@ export function SitesGantt({
     gantt.config.columns = [
       { name: "text", label: "الفريق / المهمة", tree: true, width: 280, resize: true },
     ];
+    // Monthly scale (month header + week sub-header)
+    gantt.config.scales = [
+      { unit: "month", step: 1, format: "%F %Y" },
+      { unit: "week", step: 1, format: "الأسبوع %W" },
+    ];
+    gantt.config.min_column_width = 70;
 
     gantt.init(containerRef.current);
 
