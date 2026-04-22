@@ -117,11 +117,69 @@ interface RegionRow {
   needsReview: number;
 }
 
-function fillFor(completion: number, highlight: boolean): string {
-  if (completion >= 66) return highlight ? "#1E6B3E" : "#A7D4B8";
-  if (completion >= 33) return highlight ? "#C98A2E" : "#F1E0B5";
-  if (completion > 0) return highlight ? "#B8441E" : "#F6CFB9";
-  return highlight ? "#6B7480" : "#E8E6E0";
+/**
+ * Sequential warm choropleth scale (heritage-inspired):
+ * 0% → pale cream, scaling through sand/amber, to olive for full coverage.
+ * Steps are based on the local max so the map always differentiates even
+ * when all regions cluster in a low range.
+ */
+const SCALE_STOPS = [
+  { t: 0.0, fill: "#F7EFD9" }, // cream (very low)
+  { t: 0.25, fill: "#ECD3A8" }, // sand
+  { t: 0.5, fill: "#D4A574" }, // amber-400
+  { t: 0.75, fill: "#C98A2E" }, // amber-500
+  { t: 1.0, fill: "#6B8E4E" }, // olive (complete)
+];
+
+function fillFor(completion: number, maxPct: number, highlight: boolean): string {
+  // Normalize to [0..1] against local max (so differences are visible)
+  const norm = maxPct > 0 ? Math.min(completion / Math.max(maxPct, 10), 1) : 0;
+  // Find which two stops bracket norm and linearly interpolate
+  let fill = SCALE_STOPS[0].fill;
+  for (let i = 0; i < SCALE_STOPS.length - 1; i++) {
+    const a = SCALE_STOPS[i];
+    const b = SCALE_STOPS[i + 1];
+    if (norm >= a.t && norm <= b.t) {
+      const ratio = (norm - a.t) / Math.max(b.t - a.t, 0.0001);
+      fill = lerpHex(a.fill, b.fill, ratio);
+      break;
+    }
+  }
+  if (highlight) return darken(fill, 0.18);
+  return fill;
+}
+
+function lerpHex(a: string, b: string, t: number): string {
+  const pa = hexToRgb(a);
+  const pb = hexToRgb(b);
+  return rgbToHex(
+    Math.round(pa.r + (pb.r - pa.r) * t),
+    Math.round(pa.g + (pb.g - pa.g) * t),
+    Math.round(pa.b + (pb.b - pa.b) * t),
+  );
+}
+
+function darken(hex: string, amount: number): string {
+  const { r, g, b } = hexToRgb(hex);
+  return rgbToHex(
+    Math.round(r * (1 - amount)),
+    Math.round(g * (1 - amount)),
+    Math.round(b * (1 - amount)),
+  );
+}
+
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const h = hex.replace("#", "");
+  return {
+    r: parseInt(h.substring(0, 2), 16),
+    g: parseInt(h.substring(2, 4), 16),
+    b: parseInt(h.substring(4, 6), 16),
+  };
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+  const c = (n: number) => n.toString(16).padStart(2, "0");
+  return `#${c(r)}${c(g)}${c(b)}`;
 }
 
 export function KsaMap({
@@ -192,6 +250,13 @@ export function KsaMap({
     : null;
   const hoveredRow = hovered ? rowsByRegion.get(hovered.properties.id!) : null;
 
+  const maxPct = Math.max(
+    ...Array.from(rowsByRegion.values()).map((row) =>
+      pct(row.completed, row.total),
+    ),
+    10,
+  );
+
   return (
     <div className="relative">
       <svg
@@ -216,15 +281,15 @@ export function KsaMap({
           const row = rowsByRegion.get(id);
           const completion = row ? pct(row.completed, row.total) : 0;
           const active = hover === id;
-          const fill = fillFor(completion, false);
+          const fill = fillFor(completion, maxPct, false);
           const d = featureToPath(f, proj.project);
           return (
             <path
               key={id}
               d={d}
-              fill={active ? fillFor(completion, true) : fill}
-              stroke={active ? "#0F2E3D" : "#D1CFC8"}
-              strokeWidth={active ? 1.5 : 0.7}
+              fill={active ? fillFor(completion, maxPct, true) : fill}
+              stroke={active ? "#0F2E3D" : "#B8A888"}
+              strokeWidth={active ? 1.8 : 0.8}
               style={{
                 cursor: "pointer",
                 transition: "fill 140ms ease, stroke 140ms ease",
@@ -259,6 +324,10 @@ export function KsaMap({
                 fontSize="11"
                 fontWeight="700"
                 fill="#0F2E3D"
+                paintOrder="stroke"
+                stroke="rgba(255,255,255,0.65)"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
               >
                 {shortName}
               </text>
@@ -267,8 +336,12 @@ export function KsaMap({
                 y={cy + 10}
                 textAnchor="middle"
                 fontSize="10.5"
-                fontWeight="600"
-                fill="#6B7480"
+                fontWeight="700"
+                fill="#0F2E3D"
+                paintOrder="stroke"
+                stroke="rgba(255,255,255,0.6)"
+                strokeWidth="2"
+                strokeLinejoin="round"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 {completion}%
@@ -278,22 +351,21 @@ export function KsaMap({
         })}
       </svg>
 
-      <div className="absolute bottom-3 start-3 bg-white/95 backdrop-blur rounded-md px-3 py-2 border border-ink-200 flex items-center gap-3 text-[11px] text-ink-600 shadow-card">
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-status-success" />≥ 66%
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
-          33–65%
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-orange-500" />
-          1–32%
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-ink-300" />
-          0%
-        </span>
+      <div className="absolute bottom-3 start-3 bg-white/95 backdrop-blur rounded-md px-3 py-2 border border-ink-200 shadow-card">
+        <div className="text-[10px] uppercase tracking-widest text-ink-500 font-semibold mb-1.5">
+          نسبة الإنجاز
+        </div>
+        <div
+          className="h-2 w-40 rounded-sm"
+          style={{
+            background:
+              "linear-gradient(to right, #F7EFD9, #ECD3A8, #D4A574, #C98A2E, #6B8E4E)",
+          }}
+        />
+        <div className="flex items-center justify-between text-[10px] text-ink-500 tabular-nums mt-1">
+          <span>0%</span>
+          <span>{Math.round(maxPct)}%+</span>
+        </div>
       </div>
 
       {hovered && hoveredRegion && hoveredRow && (

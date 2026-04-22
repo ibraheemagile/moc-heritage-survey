@@ -69,10 +69,10 @@ const config: Config = {
           light: "rgba(201, 138, 46, 0.08)",
         },
         status: {
-          success: "#2E8B57",
-          warning: "#D19C3B",
-          error: "#E05A2C",
-          info: "#2563EB",
+          success: "#6B8E4E", // olive — heritage green
+          warning: "#C98A2E", // amber — matches primary accent
+          error: "#E05A2C", // burnt orange
+          info: "#B8895A", // warm tan (replaces bright blue)
         },
       },
       fontFamily: {

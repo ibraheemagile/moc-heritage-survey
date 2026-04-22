@@ -71,15 +71,24 @@ export function RegionCoverageChart({
         </div>
         <div className="flex items-center gap-3 text-[11px] text-ink-500">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-sm bg-status-success" />
+            <span
+              className="h-2 w-2 rounded-sm"
+              style={{ background: "#6B8E4E" }}
+            />
             ≥ 66%
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-sm bg-amber-500" />
+            <span
+              className="h-2 w-2 rounded-sm"
+              style={{ background: "#C98A2E" }}
+            />
             33–65%
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-sm bg-orange-500" />
+            <span
+              className="h-2 w-2 rounded-sm"
+              style={{ background: "#D4A574" }}
+            />
             &lt; 33%
           </span>
         </div>
@@ -112,14 +121,16 @@ export function RegionCoverageChart({
                 title={`متوسط ${avg}%`}
               />
               <div
-                className={`h-full rounded-sm transition-all ${
-                  r.value >= 66
-                    ? "bg-status-success"
-                    : r.value >= 33
-                      ? "bg-amber-500"
-                      : "bg-orange-500"
-                }`}
-                style={{ width: `${Math.max(r.value * scale, 1.2)}%` }}
+                className="h-full rounded-sm transition-all"
+                style={{
+                  width: `${Math.max(r.value * scale, 1.2)}%`,
+                  background:
+                    r.value >= 66
+                      ? "#6B8E4E"
+                      : r.value >= 33
+                        ? "#C98A2E"
+                        : "#D4A574",
+                }}
               />
               {/* inline label if bar is wide enough */}
               {r.value * scale > 22 && (
